@@ -1,0 +1,47 @@
+services:
+  - type: web
+    name: manga-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: manga-db
+          property: connectionString
+      - key: PRESIDENT_ADMIN_ID
+        sync: false
+      - key: WEBHOOK_BASE_URL
+        sync: false
+      - key: POST_CHANNEL_ID
+        sync: false
+      - key: REQUIRED_CHANNELS
+        sync: false
+      - key: PREMIUM_PRICE_1M
+        value: "15000"
+      - key: PREMIUM_PRICE_3M
+        value: "40000"
+      - key: PREMIUM_PRICE_1Y
+        value: "140000"
+      - key: PREMIUM_STARS_1M
+        value: "150"
+      - key: PREMIUM_STARS_3M
+        value: "400"
+      - key: PREMIUM_STARS_1Y
+        value: "1400"
+      - key: PREMIUM_EARLY_HOURS
+        value: "24"
+      - key: BACKUP_HOUR
+        value: "3"
+      - key: RATE_LIMIT
+        value: "30"
+      - key: REFERRAL_BONUS_DAYS
+        value: "3"
+
+databases:
+  - name: manga-db
+    databaseName: manga_bot
+    user: manga_user
+    plan: free
